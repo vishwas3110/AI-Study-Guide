@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <title>Study Guide</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container my-5">
+
+    <div class="text-center mb-5">
+
+        <h1>📚 AI Study Guide</h1>
+
+        <p class="text-muted">
+            Generated from <strong>{{ filename }}</strong>
+        </p>
+
+        <a href="/" class="btn btn-primary">
+            Upload Another PDF
+        </a>
+
+    </div>
+
+    <!-- SUMMARY -->
+
+    <div class="card mb-4 shadow">
+
+        <div class="card-body">
+
+            <h3>📖 Summary</h3>
+
+            <p>{{ guide.summary }}</p>
+
+        </div>
+
+    </div>
+
+    <!-- KEY CONCEPTS -->
+
+    <div class="card mb-4 shadow">
+
+        <div class="card-body">
+
+            <h3>🧠 Key Concepts</h3>
+
+            <ul>
+
+                {% for concept in guide.keyConcepts %}
+
+                    <li>{{ concept }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- FLASHCARDS -->
+
+    <div class="card mb-4 shadow">
+
+        <div class="card-body">
+
+            <h3>📝 Flashcards</h3>
+
+            {% for card in guide.flashcards %}
+
+                <div class="flashcard">
+
+                    <h5>Q. {{ card.question }}</h5>
+
+                    <p><strong>Answer:</strong> {{ card.answer }}</p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- MCQs -->
+
+    <div class="card mb-4 shadow">
+
+        <div class="card-body">
+
+            <h3>❓ MCQs</h3>
+
+            {% for mcq in guide.mcqs %}
+
+                <div class="mcq">
+
+                    <h5>{{ loop.index }}. {{ mcq.question }}</h5>
+
+                    <ol type="A">
+
+                        {% for option in mcq.options %}
+
+                            <li>{{ option }}</li>
+
+                        {% endfor %}
+
+                    </ol>
+
+                    <p>
+                        <strong>Answer:</strong>
+                        {{ mcq.answer }}
+                    </p>
+
+                    <hr>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <!-- VIVA -->
+
+    <div class="card mb-4 shadow">
+
+        <div class="card-body">
+
+            <h3>🎤 Viva Questions</h3>
+
+            <ol>
+
+                {% for question in guide.vivaQuestions %}
+
+                    <li>{{ question }}</li>
+
+                {% endfor %}
+
+            </ol>
+
+        </div>
+
+    </div>
+
+    <!-- MIND MAP -->
+
+    <div class="card mb-4 shadow">
+
+        <div class="card-body">
+
+            <h3>🌳 Mind Map</h3>
+
+            <pre>{{ guide.mindMap }}</pre>
+
+        </div>
+
+    </div>
+
+    <!-- REVISION -->
+
+    <div class="card mb-4 shadow">
+
+        <div class="card-body">
+
+            <h3>⚡ Quick Revision</h3>
+
+            <ul>
+
+                {% for item in guide.revision %}
+
+                    <li>{{ item }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- IMPORTANT TOPICS -->
+
+    <div class="card mb-5 shadow">
+
+        <div class="card-body">
+
+            <h3>🎯 Important Exam Topics</h3>
+
+            <ul>
+
+                {% for topic in guide.importantTopics %}
+
+                    <li>{{ topic }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
